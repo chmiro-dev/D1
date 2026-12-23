@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "#man",
+  "title": "Manifest Entry",
+  "description": "Envelope for a data source slice manifest.",
+  "type": "object",
+  "required": ["slice_id", "source", "endpoint", "stage"],
+  "properties": {
+    "slice_id": { "type": "string" },
+    "source": { "type": "string" },
+    "endpoint": { "type": "string" },
+    "stage": { "type": "string", "enum": ["ingest", "normalize", "analytics"] },
+    "schema_version": { "type": "string" },
+    "raw_uri": { "type": "string" },
+    "raw_sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+    "quarantine_uri": { "type": "string" },
+    "raw_count": { "type": "integer", "minimum": 0 },
+    "valid_count": { "type": "integer", "minimum": 0 },
+    "quarantined_count": { "type": "integer", "minimum": 0 },
+    "uncompressed_bytes": { "type": "integer", "minimum": 0 },
+    "license_status": { "type": "string", "enum": ["verified", "restricted", "unknown"] },
+    "retention_days": { "type": "integer", "minimum": 1 },
+    "contains_pii_or_phi": { "type": "integer", "enum": [0, 1] },
+    "status": { "type": "string", "enum": ["ok", "partial_quarantine", "cooldown_deferred", "failed"] },
+    "__fields__": { "$ref": "#/properties/__fields__" }
+  },
+  "allOf": [
+    { "$ref": "#/$defs/field_policy_v1" },
+    { "$ref": "#/$defs/canary_entry_v1" }
+  ],
+  "$defs": {
+    "base_record": {
+      "type": "object",
+      "required": ["_meta"],
+      "properties": { "_meta": { "type": "object" } }
+    },
+    "field_policy_v1": {
+      "description": "Schema field policy contract v1. All properties must be defined here.",
+      "type": "object",
+      "$defs": {},
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "canary_entry_v1": {
+      "title": "Canary Entry v1",
+      "description": "A payload that can be checked with a simple diff.",
+      "type": "object",
+      "required": ["schema_id"],
+      "properties": {
+        "schema_id": { "type": "string" },
+        "doc_hash": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+      }
+    }
+  }
+}

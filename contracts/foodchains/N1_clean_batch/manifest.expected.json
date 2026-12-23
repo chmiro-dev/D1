@@ -1,0 +1,13 @@
+{
+  "slice_id": "2024-01-01T00:00:00Z",
+  "source": "example.com",
+  "endpoint": "/api/v1/items",
+  "stage": "ingest",
+  "schema_version": "v1",
+  "raw_uri": "https://example.com/dataset/2024-01",
+  "raw_sha256": "a1b2c3d4e5f6789012345678901234567890123456789012345678901234abcd",
+  "raw_count": 1000,
+  "valid_count": 1000,
+  "quarantined_count": 0,
+  "status": "ok"
+}

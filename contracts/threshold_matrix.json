@@ -1,0 +1,19 @@
+{
+  "_metadata": {
+    "version": "v1",
+    "description": "Threshold definitions for analytics quality gates."
+  },
+  "schemas": {
+    "default": {
+      "thresholds": {
+        "doc_hash_prefix_checksum_match_pct": 95.0,
+        "field_dropout_tolerance_pct": 10.0,
+        "new_field_detection_window_days": 7
+      }
+    }
+  },
+  "canary_triggers": {
+    "hash_mismatch": true,
+    "structural_drift_detected": true
+  }
+}

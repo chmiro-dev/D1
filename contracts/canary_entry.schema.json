@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "#can",
+  "title": "Canary Entry",
+  "description": "A minimal payload for diff-based change detection.",
+  "type": "object",
+  "required": ["schema_id"],
+  "properties": {
+    "schema_id": { "type": "string" },
+    "doc_hash": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+  }
+}

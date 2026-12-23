@@ -1,0 +1,22 @@
+{
+  "name": "ingest-node",
+  "version": "1.0.0",
+  "description": "Polyglot control-plane ingest worker with SQLite state.",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "jsonschema": "^1.4.1",
+    "ts-dedent": "^2.2.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.9",
+    "@types/jsonschema": "^1.2.0",
+    "@types/node": "^20.10.5",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}

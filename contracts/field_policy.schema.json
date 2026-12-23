@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "#fpol",
+  "title": "Field Policy Document",
+  "description": "Defines the allowed properties and their constraints for a schema.",
+  "type": "object",
+  "required": ["_schema_version"],
+  "properties": {
+    "_schema_version": { "type": "string" },
+    "_metadata": { "type": "object" },
+    "properties": { "type": "object", "additionalProperties": true }
+  }
+}
